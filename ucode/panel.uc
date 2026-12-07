@@ -9,8 +9,9 @@ import { sources_new, DEFAULTS as SYSTEM_DEFAULTS } from 'lvgl.sources';
 import { ui_build, ui_seed, view_status, view_goto, view_open,
 	 view_back } from 'lvgl.page';
 import { loader_init, page_load, pages_load } from 'lvgl.loader';
-import { runtime_init, runtime_start, runtime_wake,
+import { runtime_init, runtime_start, runtime_wake, runtime_notify,
 	 settings } from 'lvgl.runtime';
+import { notify_dismiss } from 'lvgl.notify';
 import { SOURCES, DEFAULTS, CHART_POINTS,
 	 wan_device_read } from './lib/sources.uc';
 
@@ -188,6 +189,32 @@ const LVGL_OBJ = ubus.publish('lvgl', {
 			lv.refresh();
 
 			return view_status();
+		},
+		args: {}
+	},
+
+	notify: {
+		call: function(req) {
+			let note = runtime_notify(req.args);
+
+			if (!note)
+				return ubus.STATUS_INVALID_ARGUMENT;
+
+			lv.refresh();
+
+			return note;
+		},
+		args: { title: '', text: '', level: '', timeout: 0, icon: '',
+			busy: false, wake: '', locked: '' }
+	},
+
+	dismiss: {
+		call: function(req) {
+			let shown = notify_dismiss();
+
+			lv.refresh();
+
+			return { dismissed: shown };
 		},
 		args: {}
 	},

@@ -34,6 +34,33 @@ ubus call lvgl screenshot.
 </tr>
 </table>
 
+## Notices
+
+Anything on the router can put a notice across the top of the panel, in front
+of whatever page is shown:
+
+    ubus call lvgl notify '{ "title": "Backup", "text": "Finished in 4 min" }'
+    ubus call lvgl dismiss
+
+* `level`: `info`, `warn` or `error`, the colour of the mark. `info` by
+  default.
+* `timeout`: seconds until it goes, 5 by default. 0 keeps it until it is
+  tapped or dismissed. A tap always takes it down.
+* `icon`: the mark on the left, by default the level's own. One of `info`,
+  `warning`, `error`, `check`, `shield`, `wifi`, `globe`, `lock` and `sun`,
+  or the path of a PNG of your own, drawn as a coverage mask like these.
+* `busy`: true counts dots up behind the last line, for "switching" until
+  the outcome replaces it.
+* `wake`: `light`, the default, lights an idle panel over the idle screen for
+  as long as the notice is up, then lets it go back to idle. `full` wakes it as
+  a touch would, so with a PIN set the keypad comes up under the notice.
+* `locked`: what it shows while the panel is shut behind its PIN, on the idle
+  screen and the keypad: `show` everything, only the `title` (the default), or
+  `hide` it until the PIN has been entered. Without a PIN nothing is held back.
+
+There is one notice at a time. A new one replaces the one before it, so a
+caller can report progress and then the outcome.
+
 ## Packaging
 
 The OpenWrt package is glinet-panel-ui in
