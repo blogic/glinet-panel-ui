@@ -58,7 +58,7 @@ function guard_show() {
 		return;
 	}
 
-	countdown.cancel();
+	countdown.set();
 
 	if (pin_len && prompt.last != PROMPT && prompt.last != REFUSED)
 		prompt_set(PROMPT, C_TXT);
@@ -246,7 +246,7 @@ function page_enter() {
 }
 
 function page_leave() {
-	countdown.cancel();
+	countdown.set();
 }
 
 return {
