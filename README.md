@@ -34,6 +34,16 @@ ubus call lvgl screenshot.
 </tr>
 </table>
 
+## Background
+
+`option background` in `/etc/config/glinet_panel` picks what is drawn
+behind the pages: 1 to 8 are gradients, 9 Matrix-style falling characters,
+10 a circuit board. 0 or none leaves the panel black.
+
+An absolute path instead loads a PNG of one's own, made at the panel's
+size (320x240, or 240x320 when it is turned). If it cannot be loaded, the
+panel stays black and says so in the log.
+
 ## Packaging
 
 The OpenWrt package is glinet-panel-ui in

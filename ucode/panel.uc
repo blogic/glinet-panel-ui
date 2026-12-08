@@ -31,16 +31,23 @@ const BACKGROUNDS = [
 	'bg-5-diag-steep',
 	'bg-6-diag-shallow',
 	'bg-7-diag-waves-steep',
-	'bg-8-diag-waves-shallow'
+	'bg-8-diag-waves-shallow',
+	'bg-9-matrix',
+	'bg-10-circuit'
 ];
 
 function background_load() {
 	let which = settings.background;
+	let path;
 
-	if (!which || which > length(BACKGROUNDS))
+	/* A path is a PNG of one's own, at the panel's size. */
+	if (type(which) == 'string')
+		path = which;
+	else if (!which || which > length(BACKGROUNDS))
 		return null;
+	else
+		path = sprintf('%s/%s.png', BG_DIR, BACKGROUNDS[which - 1]);
 
-	let path = sprintf('%s/%s.png', BG_DIR, BACKGROUNDS[which - 1]);
 	let index = lv.image_load(path);
 
 	if (index == null)
