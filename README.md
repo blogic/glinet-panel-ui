@@ -34,6 +34,12 @@ ubus call lvgl screenshot.
 </tr>
 </table>
 
+## Background
+
+`option background` in `/etc/config/glinet_panel` picks what is drawn
+behind the pages: 1 to 8 are gradients, 9 Matrix-style falling characters,
+10 a circuit board. 0 or none leaves the panel black.
+
 ## Packaging
 
 The OpenWrt package is glinet-panel-ui in

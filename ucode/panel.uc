@@ -31,7 +31,9 @@ const BACKGROUNDS = [
 	'bg-5-diag-steep',
 	'bg-6-diag-shallow',
 	'bg-7-diag-waves-steep',
-	'bg-8-diag-waves-shallow'
+	'bg-8-diag-waves-shallow',
+	'bg-9-matrix',
+	'bg-10-circuit'
 ];
 
 function background_load() {
