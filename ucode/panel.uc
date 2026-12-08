@@ -38,11 +38,16 @@ const BACKGROUNDS = [
 
 function background_load() {
 	let which = settings.background;
+	let path;
 
-	if (!which || which > length(BACKGROUNDS))
+	/* A path is a PNG of one's own, at the panel's size. */
+	if (type(which) == 'string')
+		path = which;
+	else if (!which || which > length(BACKGROUNDS))
 		return null;
+	else
+		path = sprintf('%s/%s.png', BG_DIR, BACKGROUNDS[which - 1]);
 
-	let path = sprintf('%s/%s.png', BG_DIR, BACKGROUNDS[which - 1]);
 	let index = lv.image_load(path);
 
 	if (index == null)
